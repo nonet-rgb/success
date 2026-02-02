@@ -1,0 +1,7 @@
+.button{
+    border-radius: 5px;
+    border: none;
+    background-color: lightpink;
+    color: white;
+    font-weight: bold;
+}

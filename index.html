@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="stylesheet" href="assets/css/style.css">
+        <style>
+        /* 1. THE OVERLAY: This covers the entire screen and dims the background */
+  .modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.7); /* Black with 70% transparency */
+    display: none;                /* HIDDEN BY DEFAULT */
+    justify-content: center;      /* Center horizontally */
+    align-items: center;          /* Center vertically */
+    z-index: 999;                 /* Ensures it stays on top of everything */
+  }
+
+  /* 2. THE POP-UP BOX: The actual card she will see */
+  .modal-content {
+    background: white;
+    padding: 30px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 5px 30px rgba(0,0,0,0.3);
+    max-width: 85%;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* 3. BUTTON STYLING */
+  .btn-yes {
+    background-color: #ff4d6d;
+    color: white;
+    padding: 10px 25px;
+    border: none;
+    border-radius: 20px;
+    cursor: pointer;
+    font-weight: bold;
+    margin: 10px;
+  }
+
+  .btn-no {
+    z-index: 10;
+    position: relative;
+    background-color: #f0f0f0;
+    color: #333;
+    padding: 10px 25px;
+    border: none;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: 0.2s; /* Smooth movement */
+  }
+    </style>
+    <link rel="shortcut icon" href="assets/images/Untitled.webp" type="image/x-icon">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A special note for you</title>
+</head>
+<body>
+    <div class="container">
+    <div class="card">
+        <div class="card-details">
+            <h3>Dear Vanessa</h3>
+            <p>They say the best things happen when you least expect them, and meeting you was definitely the best highlight of my year. We might not have a gallery full of photos yet, but I’m already looking forward to all the memories we’re going to make.</p>
+        </div>
+        <button onclick="openModal()" class="card-button">Question for u</button>
+
+    </div>
+    </div>
+     <div class="modal-overlay" id="myModal">
+    <div class="modal-content">
+      <h2>Will you be my Valentine?</h2>
+      <p>I know it's early, but I couldn't wait to ask.</p>
+      
+      <a href="success.html"><button class="btn-yes">YES!</button></a>
+      <button class="btn-no" id="noButton" onmouseover="dodge()">No</button>
+    </div>
+  </div>
+
+  <script>
+    const modal = document.getElementById('myModal');
+    const noBtn = document.getElementById('noButton');
+
+    // Function to show the pop-up
+    function openModal() {
+      modal.style.display = 'flex';
+    }
+
+    // Function for when she clicks "Yes"
+    function celebrate() {
+      alert("You just made my day! ❤️");
+      modal.style.display = 'none'; // Closes pop-up
+    }
+
+    // Function to make the "No" button dodge the mouse
+    function dodge() {
+      // Moves the button randomly between -100px and 100px
+      const x = Math.random() * 100 - 50;
+      const y = Math.random() * 100 - 50;
+      noBtn.style.transform = `translate(${x}px, ${y}px)`;
+    }
+  </script>
+</body>
+</html>
